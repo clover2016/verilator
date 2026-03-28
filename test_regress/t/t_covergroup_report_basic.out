@@ -1,0 +1,47 @@
+//      // verilator_coverage annotation
+        // DESCRIPTION: Verilator: Verilog Test module
+        //
+        // This file ONLY is placed under the Creative Commons Public Domain.
+        // SPDX-FileCopyrightText: 2026 OpenAI
+        // SPDX-License-Identifier: CC0-1.0
+        
+        module t;
+        
+          covergroup cg with function sample(int a, int b);
+            option.per_instance = 1;
+        
+            cpa: coverpoint a {
+%000002       bins zero = {0};
+-000002  point: type=covergroup comment= hier=cg.cpa.zero
+%000002       bins one = {1};
+-000002  point: type=covergroup comment= hier=cg.cpa.one
+            }
+        
+            cpb: coverpoint b {
+%000002       bins zero = {0};
+-000002  point: type=covergroup comment= hier=cg.cpb.zero
+%000002       bins one = {1};
+-000002  point: type=covergroup comment= hier=cg.cpb.one
+            }
+        
+%000001     ab: cross cpa, cpb;
+-000001  point: type=covergroup comment= hier=cg.ab.one_x_one
+-000001  point: type=covergroup comment= hier=cg.ab.one_x_zero
+-000001  point: type=covergroup comment= hier=cg.ab.zero_x_one
+-000001  point: type=covergroup comment= hier=cg.ab.zero_x_zero
+          endgroup
+        
+          cg cov = new;
+        
+          initial begin
+            cov.sample(0, 0);
+            cov.sample(0, 1);
+            cov.sample(1, 0);
+            cov.sample(1, 1);
+        
+            $write("*-* All Finished *-*\n");
+            $finish;
+          end
+        
+        endmodule
+        
