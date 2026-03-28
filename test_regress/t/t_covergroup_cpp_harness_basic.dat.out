@@ -1,0 +1,9 @@
+# SystemC::Coverage-3
+C 'tcovergrouppagev_covergroup/cgft/t_covergroup_cpp_harness_basic.vl19n12binzerohcg.cpa.zero' 2
+C 'tcovergrouppagev_covergroup/cgft/t_covergroup_cpp_harness_basic.vl20n12binonehcg.cpa.one' 2
+C 'tcovergrouppagev_covergroup/cgft/t_covergroup_cpp_harness_basic.vl24n12binzerohcg.cpb.zero' 2
+C 'tcovergrouppagev_covergroup/cgft/t_covergroup_cpp_harness_basic.vl25n12binonehcg.cpb.one' 2
+C 'tcovergrouppagev_covergroup/cgft/t_covergroup_cpp_harness_basic.vl28n9binone_x_onecross1hcg.ab.one_x_one' 1
+C 'tcovergrouppagev_covergroup/cgft/t_covergroup_cpp_harness_basic.vl28n9binone_x_zerocross1hcg.ab.one_x_zero' 1
+C 'tcovergrouppagev_covergroup/cgft/t_covergroup_cpp_harness_basic.vl28n9binzero_x_onecross1hcg.ab.zero_x_one' 1
+C 'tcovergrouppagev_covergroup/cgft/t_covergroup_cpp_harness_basic.vl28n9binzero_x_zerocross1hcg.ab.zero_x_zero' 1

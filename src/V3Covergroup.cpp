@@ -78,6 +78,27 @@ class FunctionalCoverageVisitor final : public VNVisitor {
         m_binInfos.clear();
     }
 
+    void bindSampleArgsToCovergroupMembers() {
+        if (!m_sampleFuncp || !m_covergroupp) return;
+
+        for (AstNode* itemp = m_sampleFuncp->stmtsp(); itemp; itemp = itemp->nextp()) {
+            AstVar* const argVarp = VN_CAST(itemp, Var);
+            if (!argVarp || !argVarp->isInput()) continue;
+
+            AstVar* const memberVarp
+                = VN_CAST(m_memberMap.findMember(m_covergroupp, argVarp->name()), Var);
+            if (!memberVarp || !memberVarp->isClassMember() || memberVarp == argVarp) continue;
+
+            UINFO(6, "    Binding sample() arg '" << argVarp->name()
+                                                  << "' to covergroup member" << endl);
+            AstAssign* const assignp = new AstAssign{
+                argVarp->fileline(),
+                new AstVarRef{argVarp->fileline(), memberVarp, VAccess::WRITE},
+                new AstVarRef{argVarp->fileline(), argVarp, VAccess::READ}};
+            m_sampleFuncp->addStmtsp(assignp);
+        }
+    }
+
     void processCovergroup() {
         if (!m_covergroupp) return;
 
@@ -87,6 +108,11 @@ class FunctionalCoverageVisitor final : public VNVisitor {
 
         // Clear bin info for this covergroup (deleting any orphaned cross pseudo-bins)
         clearBinInfos();
+
+        // sample(args) covergroups reference constructor-created members in the
+        // generated matching code, so copy the current procedural sample inputs
+        // into those members before emitting any bin checks.
+        bindSampleArgsToCovergroupMembers();
 
         // For each coverpoint, generate sampling code
         for (AstCoverpoint* cpp : m_coverpoints) { generateCoverpointCode(cpp); }
